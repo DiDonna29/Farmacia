@@ -147,6 +147,26 @@ export const routes: Routes = [
     ],
   },
 
-  // Fallback
-  { path: '**', redirectTo: 'login' },
+  // Páginas de Error (Layout independiente Phoenix)
+  {
+    path: 'errors/403',
+    loadComponent: () => import('./features/errors/pages/error-403/error-403.component').then(m => m.Error403Component),
+  },
+  {
+    path: 'errors/404',
+    loadComponent: () => import('./features/errors/pages/error-404/error-404.component').then(m => m.Error404Component),
+  },
+  {
+    path: 'errors/500',
+    loadComponent: () => import('./features/errors/pages/error-500/error-500.component').then(m => m.Error500Component),
+  },
+  { path: '403', redirectTo: 'errors/403', pathMatch: 'full' },
+  { path: '404', redirectTo: 'errors/404', pathMatch: 'full' },
+  { path: '500', redirectTo: 'errors/500', pathMatch: 'full' },
+
+  // Fallback (Cualquier ruta no encontrada -> 404)
+  {
+    path: '**',
+    loadComponent: () => import('./features/errors/pages/error-404/error-404.component').then(m => m.Error404Component),
+  },
 ];

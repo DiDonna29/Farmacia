@@ -405,7 +405,7 @@ export class InventarioComponent implements OnInit {
   }
 
   esOperativo(): boolean {
-    return this.authSvc.hasRole('ADMINISTRADOR', 'ENCARGADO', 'FARMACEUTICO');
+    return this.authSvc.hasRole('ADMINISTRADOR', 'ENCARGADO', 'FARMACEUTICO', 'DIRECTOR_SERVICIO_MEDICO');
   }
 
   egresar(lote: LoteInventario): void {
